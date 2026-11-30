@@ -18,66 +18,69 @@ public class FakeTeleOp extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         MecanumDrive drive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
+        FakeIntake intake = new FakeIntake(hardwareMap);
+        FakeTransfer transfer = new FakeTransfer(hardwareMap);
+        FakeLaunch launch = new FakeLaunch(hardwareMap);
 
-        DcMotorEx leftFront, leftRear, rightRear, rightFront;
+        DcMotorEx leftFront, leftBack, rightBack, rightFront;
 
         leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
-        leftRear = hardwareMap.get(DcMotorEx.class, "leftBack");
-        rightRear = hardwareMap.get(DcMotorEx.class, "rightBack");
+        leftBack = hardwareMap.get(DcMotorEx.class, "leftBack");
+        rightBack = hardwareMap.get(DcMotorEx.class, "rightBack");
         rightFront = hardwareMap.get(DcMotorEx.class, "rightFront");
 
-        leftRear.setDirection(FORWARD);
+        leftBack.setDirection(FORWARD);
         leftFront.setDirection(FORWARD);
         rightFront.setDirection(REVERSE);
-        rightRear.setDirection(FORWARD);
+        rightBack.setDirection(REVERSE);
 
-        leftRear.setZeroPowerBehavior(BRAKE);
+        leftBack.setZeroPowerBehavior(BRAKE);
         leftFront.setZeroPowerBehavior(BRAKE);
         rightFront.setZeroPowerBehavior(BRAKE);
-        rightRear.setZeroPowerBehavior(BRAKE);
-
-        // This initializes your separate intake class
-        FakeIntake intake = new FakeIntake(hardwareMap);
+        rightBack.setZeroPowerBehavior(BRAKE);
 
         waitForStart();
 
         while(opModeIsActive()){
             double max;
 
-            double xInput = gamepad1.left_stick_x;
-            double yInput = gamepad1.left_stick_y;
+            double xInput = -gamepad1.left_stick_x;
+            double yInput = -gamepad1.left_stick_y;
             double rotationalInput = gamepad1.right_stick_x;
 
-            double leftFrontPower, leftRearPower, rightFrontPower, rightRearPower;
+            double leftFrontPower, leftBackPower, rightFrontPower, rightBackPower;
 
             leftFrontPower = yInput + xInput + rotationalInput;
             rightFrontPower = yInput - xInput - rotationalInput;
-            leftRearPower = yInput - xInput + rotationalInput;
-            rightRearPower = yInput + xInput - rotationalInput;
+            leftBackPower = yInput - xInput + rotationalInput;
+            rightBackPower = yInput + xInput - rotationalInput;
 
             max = Math.max(Math.abs(leftFrontPower), Math.abs(rightFrontPower));
-            max = Math.max(max, Math.abs(leftRearPower));
-            max = Math.max(max, Math.abs(rightRearPower));
+            max = Math.max(max, Math.abs(leftBackPower));
+            max = Math.max(max, Math.abs(rightBackPower));
 
             if (max > 1.0) {
                 leftFrontPower /= max;
                 rightFrontPower /= max;
-                leftRearPower /= max;
-                rightRearPower /= max;
+                leftBackPower /= max;
+                rightBackPower /= max;
             }
 
             leftFront.setPower(leftFrontPower);
-            leftRear.setPower(leftRearPower);
+            leftBack.setPower(leftBackPower);
             rightFront.setPower(rightFrontPower);
-            rightRear.setPower(rightRearPower); // Fixed the drivetrain typo here
+            rightBack.setPower(rightBackPower);
 
-            // This runs the intake code using your buttons
             intake.update(gamepad1.x, gamepad1.a);
+            transfer.update(gamepad1.right_bumper, gamepad1.left_bumper);
+            launch.update(gamepad1.y, gamepad1.b);
 
             telemetry.addData("xInput yInput", "%4.2f, %4.2f", xInput, yInput);
             telemetry.addData("Front Left/Right", "%4.2f, %4.2f", leftFrontPower, rightFrontPower);
-            telemetry.addData("Back  Left/Right", "%4.2f, %4.2f", leftRearPower, rightRearPower);
+            telemetry.addData("Back  Left/Right", "%4.2f, %4.2f", leftBackPower, rightBackPower);
             telemetry.addData("Intake Power", intake.getPower());
+            telemetry.addData("Transfer Power", transfer.getPower());
+            telemetry.addData("Launch Power", launch.getPower());
             telemetry.update();
         }
     }

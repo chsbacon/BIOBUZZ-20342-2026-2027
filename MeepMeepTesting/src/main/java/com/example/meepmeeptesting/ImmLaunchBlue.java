@@ -12,7 +12,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-public class ImmLaunch {
+public class ImmLaunchBlue {
     public static void main(String[] args) {
         MeepMeep meepMeep = new MeepMeep(800);
 
@@ -21,11 +21,13 @@ public class ImmLaunch {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(60, -13, Math.toRadians(180)))
-                .strafeTo(new Vector2d(40,-13))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-60, 13, Math.toRadians(0)))
+                .strafeTo(new Vector2d(-40,13))
                 //launch()
-                //.splineToSplineHeading(new Vector2d(-36,63), Math.toRadians(180))
-
+                .waitSeconds(3)
+                .setTangent(Math.toRadians(90))
+                .splineToSplineHeading(new Pose2d(0,40,Math.toRadians(-90)), Math.toRadians(0))
+                .splineToSplineHeading(new Pose2d(30,60,Math.toRadians(-90)),Math.toRadians(0))
 
                 .build());
         Image customImg = null;
