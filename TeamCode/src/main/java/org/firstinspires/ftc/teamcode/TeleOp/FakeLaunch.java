@@ -20,12 +20,12 @@ public class FakeLaunch {
         }
 
         if(launchPower < 1.0 && buttonB && !launchDebounce) {
-            launchPower += 0.1;
+            launchPower += 0.025;
             launchDebounce = true;
         }
 
         if(launchPower > 0.0 && buttonY && !launchDebounce) {
-            launchPower -= 0.1;
+            launchPower -= 0.025;
             launchDebounce = true;
         }
 

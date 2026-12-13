@@ -11,14 +11,20 @@ public class LaunchTest extends LinearOpMode {
         double launchPower = 0.0;
         DcMotorEx launchMotor;
         launchMotor = hardwareMap.get(DcMotorEx.class, "launchMotor");
-        boolean stickDebounce = false;
+        boolean launchDebounce = false;
         waitForStart();
 
         while (opModeIsActive()) {
-            if (gamepad2.left_stick_y > 0 && launchPower < 1) {
-                launchPower += 0.1;
-            } else if (gamepad2.left_stick_y < 0 && launchPower > 0) {
-                launchPower -= 0.1;
+            if (!gamepad1.a && !gamepad1.x) {
+                launchDebounce = false;
+            }
+            if (launchPower < 1 && gamepad1.x && !launchDebounce) {
+                launchPower = Math.min(1.0, launchPower + 0.1);
+                launchDebounce = true;
+            }
+            if (launchPower > 0 && gamepad1.a && !launchDebounce) {
+                launchPower = Math.max(0.0, launchPower - 0.1);
+                launchDebounce = true;
             }
             launchMotor.setPower(launchPower);
         }

@@ -14,8 +14,8 @@ public class FakeIntake {
 
     public FakeIntake(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntakeServo");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntakeServo");
+        /*leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntakeServo");
+        rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntakeServo");*/
     }
 
     public void update(boolean buttonX, boolean buttonA) {
@@ -32,8 +32,8 @@ public class FakeIntake {
         }
 
         intakeMotor.setPower(intakePower);
-        leftIntakeServo.setPower(intakePower);
-        rightIntakeServo.setPower(-intakePower);
+        /*leftIntakeServo.setPower(intakePower);
+        rightIntakeServo.setPower(-intakePower);*/
     }
 
     public double getPower() {

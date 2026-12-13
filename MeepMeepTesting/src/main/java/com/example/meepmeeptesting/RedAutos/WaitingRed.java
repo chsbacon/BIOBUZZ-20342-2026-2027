@@ -1,4 +1,4 @@
-package com.example.meepmeeptesting;
+package com.example.meepmeeptesting.RedAutos;
 
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
@@ -12,7 +12,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-public class ImmLaunchBlue {
+public class WaitingRed {
     public static void main(String[] args) {
         MeepMeep meepMeep = new MeepMeep(800);
 
@@ -21,13 +21,22 @@ public class ImmLaunchBlue {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-60, 13, Math.toRadians(0)))
-                .strafeTo(new Vector2d(-40,13))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-60, -13, Math.toRadians(0)))
+                .strafeTo(new Vector2d(-40,-13))
                 //launch()
-                .waitSeconds(3)
-                .setTangent(Math.toRadians(90))
-                .splineToSplineHeading(new Pose2d(0,40,Math.toRadians(-90)), Math.toRadians(0))
-                .splineToSplineHeading(new Pose2d(30,60,Math.toRadians(-90)),Math.toRadians(0))
+                .waitSeconds(4)
+                //launchOff()
+                .strafeToLinearHeading(new Vector2d(-40,-31), Math.toRadians(180))
+                                .waitSeconds(2)
+                //intakeOn
+                .strafeToConstantHeading(new Vector2d(-62,-31))
+                .waitSeconds(2)
+                //intakeOff
+                .setTangent(0)
+                .splineToSplineHeading(new Pose2d(-40,-13, Math.toRadians(0)), Math.toRadians(0))
+                //launchOn
+                .waitSeconds(2)
+                //launchOff
 
                 .build());
         Image customImg = null;

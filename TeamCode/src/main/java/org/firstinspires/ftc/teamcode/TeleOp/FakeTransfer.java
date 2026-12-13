@@ -20,12 +20,12 @@ public class FakeTransfer {
         }
 
         if(transferPower < 1.0 && buttonRB && !transferDebounce) {
-            transferPower += 0.1;
+            transferPower += 0.05;
             transferDebounce = true;
         }
 
         if(transferPower > 0.0 && buttonLB && !transferDebounce) {
-            transferPower -= 0.1;
+            transferPower -= 0.05;
             transferDebounce = true;
         }
 
