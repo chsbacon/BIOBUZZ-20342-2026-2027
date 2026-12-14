@@ -22,13 +22,12 @@ public class WaitLaunchRed {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(60, -13, Math.toRadians(180)))
-                .strafeTo(new Vector2d(40,-13))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-60, -12, Math.toRadians(0)))
+                .strafeTo(new Vector2d(-38,-12))
                 //launch()
                 .waitSeconds(3)
                 .setTangent(Math.toRadians(-90))
-                .splineToSplineHeading(new Pose2d(0,-40,Math.toRadians(90)), Math.toRadians(180))
-                .splineToSplineHeading(new Pose2d(-30,-60,Math.toRadians(90)),Math.toRadians(180))
+                .strafeTo(new Vector2d(-45, -58))
 
                 .build());
         Image customImg = null;

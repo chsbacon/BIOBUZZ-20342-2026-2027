@@ -23,44 +23,44 @@ public class BlueWaitPark extends LinearOpMode {
             Actions.runBlocking(
                     drive.actionBuilder(beginPose)
                             .strafeTo(new Vector2d(40,13))
-                            .waitSeconds(4)
-                            .afterDisp(0, () -> {
-                                launchMotor.setPower(.55);
+                            .stopAndAdd(() -> {
+                                launchMotor.setPower(.65);
                                 intakeMotor.setPower(1.0);
                             } )
-                            .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .waitSeconds(4)
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
-                            .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .waitSeconds(1)
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
-                            .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .waitSeconds(1)
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
-                            .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .waitSeconds(1)
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 launchMotor.setPower(0.0);
                                 intakeMotor.setPower(0.0);
                                 transferMotor.setPower(0.0);
                             } )
+                            .waitSeconds(.5)
                             .setTangent(Math.toRadians(90))
                             .strafeTo(new Vector2d(45, 60))
                             .build());

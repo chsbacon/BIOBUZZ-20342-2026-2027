@@ -14,7 +14,7 @@ public class RedWaitPark extends LinearOpMode {
 
     public void runOpMode() throws InterruptedException {
 
-            Pose2d beginPose = new Pose2d(-60, 13, Math.toRadians(180));
+            Pose2d beginPose = new Pose2d(60, 12, Math.toRadians(180));
             MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
             DcMotorEx launchMotor = hardwareMap.get(DcMotorEx.class, "launchMotor");
             DcMotorEx intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
@@ -22,47 +22,47 @@ public class RedWaitPark extends LinearOpMode {
             waitForStart();
             Actions.runBlocking(
                     drive.actionBuilder(beginPose)
-                            .strafeTo(new Vector2d(-40,13))
-                            .waitSeconds(4)
-                            .afterDisp(0, () -> {
+                            .strafeTo(new Vector2d(38,12))
+                            .stopAndAdd(() -> {
                                 launchMotor.setPower(.55);
                                 intakeMotor.setPower(1.0);
                             } )
-                            .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .waitSeconds(4)
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 launchMotor.setPower(0.0);
                                 intakeMotor.setPower(0.0);
                                 transferMotor.setPower(0.0);
                             } )
-                            .setTangent(Math.toRadians(-90))
-                            .strafeTo(new Vector2d(-45, 60))
+                            .waitSeconds(.5)
+                            .setTangent(Math.toRadians(90))
+                            .strafeToLinearHeading(new Vector2d(45, 55), Math.toRadians(90))
                             .build());
     }
 }

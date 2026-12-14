@@ -12,10 +12,12 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 
 @TeleOp
 public class PossiblyRealTeleOp extends LinearOpMode {
-    private static final Vector2d shootSpot = new Vector2d(36, 24);
-    private static final Vector2d shootSpot1 = new Vector2d(36, 24);
-    private static final double shootHeading = Math.toRadians(90);
-    private static final double shootHeading1 = Math.toRadians(-90);
+    private static final Vector2d shootSpotBlue1 = new Vector2d(-38, 12);
+    private static final Vector2d shootSpotBlue2 = new Vector2d(38, 12);
+    private static final Vector2d shootSpotRed1 = new Vector2d(36, 24);
+    private static final Vector2d shootSpotRed2 = new Vector2d(36, 24);
+    private static final double shootRightSideHeading = Math.toRadians(0);
+    private static final double shootBLeftSideHeading = Math.toRadians(180);
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -34,7 +36,7 @@ public class PossiblyRealTeleOp extends LinearOpMode {
         while (opModeIsActive()) {
             drive.updatePoseEstimate();
             Pose2d pose = drive.localizer.getPose();
-            if (gamepad1.touchpad || gamepad1.options) {
+            if (gamepad1.start || gamepad1.options) {
                 headingOffset = pose.heading.toDouble();
             }
 
@@ -48,12 +50,22 @@ public class PossiblyRealTeleOp extends LinearOpMode {
 
 
             if (gamepad1.x && alignAction == null && !sticksMoved) {
+                double distToSpot0 = pose.position.minus(shootSpotBlue1).norm();
+                double distToSpot1 = pose.position.minus(shootSpotBlue2).norm();
+
+                Vector2d targetSpot;
+                double targetHeading;
+
+                if (distToSpot0 <= distToSpot1) {
+                    targetSpot = shootSpotBlue1;
+                    targetHeading = shootRightSideHeading;
+                } else {
+                    targetSpot = shootSpotBlue2;
+                    targetHeading = shootBLeftSideHeading;
+                }
+
                 alignAction = drive.actionBuilder(pose)
-                        .strafeToLinearHeading(shootSpot, shootHeading)
-                        .build();
-            }  if (gamepad1.b && alignAction == null && !sticksMoved) {
-                alignAction = drive.actionBuilder(pose)
-                        .strafeToLinearHeading(shootSpot1, shootHeading1)
+                        .strafeToLinearHeading(targetSpot, targetHeading)
                         .build();
             } else if (sticksMoved) {
                 alignAction = null;

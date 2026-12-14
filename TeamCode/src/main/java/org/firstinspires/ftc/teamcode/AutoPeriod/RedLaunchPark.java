@@ -17,7 +17,7 @@ public class RedLaunchPark extends LinearOpMode {
 
     public void runOpMode() throws InterruptedException {
 
-            Pose2d beginPose = new Pose2d(60, -13, Math.toRadians(180));
+            Pose2d beginPose = new Pose2d(60, 12, Math.toRadians(180));
             MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
             DcMotorEx launchMotor = hardwareMap.get(DcMotorEx.class, "launchMotor");
             DcMotorEx intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
@@ -25,43 +25,45 @@ public class RedLaunchPark extends LinearOpMode {
             waitForStart();
             Actions.runBlocking(
                     drive.actionBuilder(beginPose)
-                            .afterDisp(0, () -> {
+
+                            .stopAndAdd(() -> {
                                 launchMotor.setPower(.55);
                                 intakeMotor.setPower(1.0);
                             } )
-                            .strafeTo(new Vector2d(40,-13))
-                            .afterDisp(0, () -> {
+                            .waitSeconds(.5)
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(0.0);
                             } )
                             .waitSeconds(.5)
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 transferMotor.setPower(1.0);
                             } )
-                            .afterDisp(0, () -> {
+                            .stopAndAdd(() -> {
                                 launchMotor.setPower(0.0);
                                 intakeMotor.setPower(0.0);
                                 transferMotor.setPower(0.0);
                             } )
+                            .waitSeconds(.5)
                             .setTangent(Math.toRadians(-90))
                             .splineToSplineHeading(new Pose2d(0,-40,Math.toRadians(90)), Math.toRadians(180))
                             .splineToSplineHeading(new Pose2d(-30,-60,Math.toRadians(90)),Math.toRadians(180))
